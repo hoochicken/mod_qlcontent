@@ -1,35 +1,33 @@
 <?php
+
 /**
- * @copyright      Copyright (C) 2025 ql.de All rights reserved.
+ * @package        mod_qlcontent
+ * @copyright      Copyright (C) 2026 ql.de All rights reserved.
  * @author         Mareike Riegel mareike.riegel@ql.de
  * @license        GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-// no direct access
-use Joomla\CMS\Factory;
-use Joomla\CMS\Language\Text;
+use Joomla\CMS\Helper\ModuleHelper;
+use Joomla\Component\Content\Administrator\Service\HTML\Icon;
+use Joomla\Registry\Registry;
 
-/** @var string $strTitleTag */
-/** @var Joomla\Registry\Registry $params */
-/** @var string $strLabel */
-/** @var array $dataOfItems */
-/** @var stdClass $arrItem */
-/** @var modQlcontentHelper $helper */
+\defined('_JEXEC') or die;
 
-defined('_JEXEC') || exit;
-$lang = Factory::getLanguage();
-$langTag = substr((string) $lang->get('tag'), 0, 2);
+/** @var \Hoochicken\Module\Qlcontent\Site\Parameter\ParameterBag $parameters */
+/** @var \Hoochicken\Module\Qlcontent\Site\Helper\ContentHelper $helper */
+/** @var array<int, \stdClass> $dataOfItems complete items by id */
+/** @var \stdClass $arrItem the fields of this item in position order */
+/** @var string $strField the field to print */
+/** @var string $strLabel label incl. ": " (option "show labels"), escaped */
+/** @var int $i position number of the field */
+
+// only rendered for visitors who may edit (default_item.php checks it); Joomla's own edit icon
+$item = $dataOfItems[$arrItem->id];
+if ('category' === $helper->type || !isset($item->state, $item->slug)) {
+    return;
+}
 ?>
 <div class="icons">
-    <div class="btn-group pull-right">
-        <a class="btn dropdown-toggle" data-toggle="dropdown" href="#"> <span class="icon-cog"></span> <span class="caret"></span> </a>
-        <ul class="dropdown-menu">
-            <li class="edit-icon">
-                <a href="?lang=<?php echo $langTag; ?>&option=com_content&task=article.edit&a_id=<?php echo $arrItem->id; ?>">
-                    <?php echo Text::_('JACTION_EDIT'); ?><?php if (1 !== (int) $dataOfItems[$arrItem->id]->state) {
-                        echo '<br />('.JText::_('JNOTPUBLISHEDYET').')';
-                    } ?></a>
-            </li>
-        </ul>
-    </div>
+    <?php require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_showposition'); ?>
+    <?php echo (new Icon())->edit($item, new Registry(['show_icons' => 1])); ?>
 </div>

@@ -3,12 +3,12 @@
 		<name>qlcontent</name>
 		<client>site</client>
 		<type>module</type>
-		<element>qlcontent</element>
-		<version>10.1.1</version>
-		<description>qlcontent displays a content</description>
+		<element>mod_qlcontent</element>
+		<version>11.0.0</version>
+		<description>qlcontent displays articles, categories or parts of them</description>
 		<infourl title="ql.de - Blackforest Software">https://ql.de</infourl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/hoochicken/mod_qlcontent/archive/refs/tags/v10.1.1.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/hoochicken/mod_qlcontent/archive/refs/tags/v11.0.0.zip</downloadurl>
 		</downloads>
 		<tags>
 			<tag>stable</tag>
@@ -16,6 +16,7 @@
 		<maintainer>Dr. Mareike Riegel</maintainer>
 		<maintainerurl>http://ql.de</maintainerurl>
 		<section>Updates</section>
-		<targetplatform name="joomla" version="5.*"/>
+		<targetplatform name="joomla" version="6\..*"/>
+		<php_minimum>8.3</php_minimum>
 	 </update>
  </updates>

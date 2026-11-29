@@ -1,54 +1,46 @@
 <?php
+
 /**
- * @copyright      Copyright (C) 2025 ql.de All rights reserved.
+ * @package        mod_qlcontent
+ * @copyright      Copyright (C) 2026 ql.de All rights reserved.
  * @author         Mareike Riegel mareike.riegel@ql.de
- * @license        GNU General Public License version 2 || later; see LICENSE.txt
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
  */
 
+use Hoochicken\Module\Qlcontent\Site\Parameter\ParameterBag;
 use Joomla\CMS\Helper\ModuleHelper;
 
-JLoader::register('FieldsHelper', JPATH_ADMINISTRATOR.'/components/com_fields/helpers/fields.php');
+\defined('_JEXEC') or die;
 
-/** @var string $strTitleTag */
-/** @var Joomla\Registry\Registry $params */
-/** @var string $strLabel */
-/** @var array $dataOfItems */
-/** @var array $arrItemsOrdered */
-/** @var stdClass $arrItem */
-/** @var modQlcontentHelper $helper */
+/** @var ParameterBag $parameters */
+/** @var array<int, \stdClass> $arrItemsOrdered */
 /** @var string $moduleclass_sfx */
+/** @var \Joomla\CMS\Pagination\Pagination|null $pagination */
 
-/** @var Joomla\Registry\Registry $params */
-
-// no direct access
-defined('_JEXEC') || exit; ?>
+$back = $parameters->getShowBackButton();
+?>
 <div class="qlcontent <?php echo $moduleclass_sfx; ?>">
     <?php
-    $class = $params->get('itemClass', 'col-xs-12 col-md-6');
-if (in_array($params->get('showBackButton'), [1, 3])) {
-    require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_back');
-}
-if ($params->get('pagination') && isset($pagination)) {
-    require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_pagination');
-}
-?>
-    <div class="items <?php echo $params->get('itemsClass', ''); ?>">
-        <?php
-    if (is_array($arrItemsOrdered) || is_object($arrItemsOrdered)) {
-        foreach ($arrItemsOrdered as $numKey => $arrItem) {
-            echo sprintf('<div class="item %s">', $class);
-
-            require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item');
-            echo '</div>';
-        }
-    } ?>
-    </div>
-    <?php
-    if ($params->get('pagination') && isset($pagination)) {
+    if (in_array($back, [ParameterBag::BACK_BUTTON_ABOVE, ParameterBag::BACK_BUTTON_BOTH], true)) {
+        require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_back');
+    }
+    if (null !== $pagination) {
+        $paginationPlace = ParameterBag::PLACE_ABOVE;
         require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_pagination');
     }
-if (2 === (int) $params->get('showBackButton', 0) || 3 === (int) $params->get('showBackButton', 0)) {
-    require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_back');
-}
-?>
+    ?>
+    <div class="items <?php echo $parameters->getItemsClass(); ?>">
+        <?php foreach ($arrItemsOrdered as $numKey => $arrItem) : ?>
+            <div class="item <?php echo $parameters->getItemClass(); ?>"><?php require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item'); ?></div>
+        <?php endforeach; ?>
+    </div>
+    <?php
+    if (null !== $pagination) {
+        $paginationPlace = ParameterBag::PLACE_BELOW;
+        require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_pagination');
+    }
+    if (in_array($back, [ParameterBag::BACK_BUTTON_BELOW, ParameterBag::BACK_BUTTON_BOTH], true)) {
+        require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_back');
+    }
+    ?>
 </div>

@@ -1,39 +1,31 @@
 <?php
+
 /**
- * @copyright      Copyright (C) 2025 ql.de All rights reserved.
+ * @package        mod_qlcontent
+ * @copyright      Copyright (C) 2026 ql.de All rights reserved.
  * @author         Mareike Riegel mareike.riegel@ql.de
  * @license        GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-// no direct access
 use Joomla\CMS\Helper\ModuleHelper;
-use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
 
-defined('_JEXEC') || exit;
+\defined('_JEXEC') or die;
 
-/** @var string $strTitleTag */
-/** @var Joomla\Registry\Registry $params */
-/** @var string $strLabel */
-/** @var array $dataOfItems */
-/** @var stdClass $arrItem */
-/** @var modQlcontentHelper $helper */
+/** @var \Hoochicken\Module\Qlcontent\Site\Parameter\ParameterBag $parameters */
+/** @var \Hoochicken\Module\Qlcontent\Site\Helper\ContentHelper $helper */
+/** @var array<int, \stdClass> $dataOfItems complete items by id */
+/** @var \stdClass $arrItem the fields of this item in position order */
+/** @var string $strField the field to print */
+/** @var string $strLabel label incl. ": " (option "show labels"), escaped */
+/** @var int $i position number of the field */
 
-jimport('joomla.html.html');
-
-require_once JPATH_BASE.'/components/com_content/helpers/icon.php';
-if (!isset($strField)) {
+// print button (window.print); the e-mail icon no longer exists since Joomla 4, Joomla 6 has no print layout
+if ('show_print_icon' !== $strField) {
     return;
 }
 ?>
-<div class="<?php echo $strField; ?>">
+<div class="<?php echo htmlspecialchars($strField, ENT_QUOTES, 'UTF-8'); ?>">
     <?php require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_showposition'); ?>
-    <?php
-    if (preg_match('/print/', $strField)) {
-        $jhtml = 'icon.print_popup';
-    } elseif (preg_match('/email/', $strField)) {
-        $jhtml = 'icon.email';
-    }
-if (!empty($jhtml) && isset($dataOfItems[$arrItem->id]->slug, $dataOfItems[$arrItem->id]->catid)) {
-    echo HTMLHelper::_($jhtml, $dataOfItems[$arrItem->id], $params);
-} ?>
+    <button type="button" class="btn btn-secondary" onclick="window.print();return false;"><span class="icon-print" aria-hidden="true"></span> <?php echo Text::_('JGLOBAL_PRINT'); ?></button>
 </div>

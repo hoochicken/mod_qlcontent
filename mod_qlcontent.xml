@@ -1,43 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension
-        type="module"
-        version="10.1.1"
-        client="site"
-        method="upgrade">
-    <name>mod_qlcontent</name>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_QLCONTENT</name>
     <author>Mareike Riegel</author>
-    <creationDate>February 2025</creationDate>
-    <copyright>ql.de. All rights reserved.</copyright>
+    <creationDate>2026-11-29</creationDate>
+    <copyright>Copyright (C) 2026 ql.de All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-    <authorEmail>mareike.riegel@ql.de</authorEmail>
-    <authorUrl>ql.de</authorUrl>
-    <version>10.1.1</version>
-    <description>displays article or parts of an article or category info; also display list of articles and categories</description>
+    <authorEmail>info@ql.de</authorEmail>
+    <authorUrl>https://ql.de</authorUrl>
+    <version>11.0.0</version>
+    <description>MOD_QLCONTENT_XML_DESCRIPTION</description>
+    <namespace path="src">Hoochicken\Module\Qlcontent</namespace>
+    <files>
+        <folder module="mod_qlcontent">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+    <languages>
+        <language tag="en-GB">language/en-GB/mod_qlcontent.ini</language>
+        <language tag="en-GB">language/en-GB/mod_qlcontent.sys.ini</language>
+        <language tag="de-DE">language/de-DE/mod_qlcontent.ini</language>
+        <language tag="de-DE">language/de-DE/mod_qlcontent.sys.ini</language>
+    </languages>
     <updateservers>
         <server type="extension" priority="1" name="qlcontent - Updates">https://raw.githubusercontent.com/hoochicken/mod_qlcontent/master/_jupdate/mod_qlcontent.xml</server>
     </updateservers>
-    <files>
-        <filename module="mod_qlcontent">mod_qlcontent.php</filename>
-        <folder>php</folder>
-        <folder>tmpl</folder>
-        <folder>language</folder>
-        <folder>_jupdate</folder>
-        <filename>helper.php</filename>
-        <filename>index.html</filename>
-        <filename>mod_qlcontent.xml</filename>
-        <filename>README.md</filename>
-        <filename>LICENSE.txt</filename>
-    </files>
-    <languages>
-        <language tag="en-GB">language/en-GB/en-GB.mod_qlcontent.ini</language>
-        <language tag="en-GB">language/en-GB/en-GB.mod_qlcontent.sys.ini</language>
-        <language tag="de-DE">language/de-DE/de-DE.mod_qlcontent.ini</language>
-        <language tag="de-DE">language/de-DE/de-DE.mod_qlcontent.sys.ini</language>
-    </languages>
     <config>
-        <fields name="params">
-            <fieldset name="basic"
-                    addfieldpath="/modules/mod_qlcontent/php/fields">
+        <fields name="params" addfieldprefix="Hoochicken\Module\Qlcontent\Site\Field">
+            <fieldset name="basic">
                 <field
                         name="todo"
                         type="list"
@@ -85,12 +75,12 @@
                 <field name="tags" type="tag" label="JTAG" description="JTAG_DESC" mode="ajax" class="inputbox span12 small" multiple="true" />
                 <field name="default_use"
                        type="radio"
-                       class="btn-group"
+                        layout="joomla.form.field.radio.switcher"
                        default="0"
                        label="MOD_QLCONTENT_ARTICLEDEFAULT_LABEL"
                        description="MOD_QLCONTENT_ARTICLEDEFAULT_DESC">
-                    <option value="1">JYES</option>
                     <option value="0">JNO</option>
+                    <option value="1">JYES</option>
                 </field>
                 <field name="languageFilter"
                        type="language"
@@ -102,21 +92,21 @@
                 </field>
                 <field name="displayempty"
                        type="radio"
-                       class="btn-group"
+                        layout="joomla.form.field.radio.switcher"
                        default="0"
                        label="MOD_QLCONTENT_EMPTY_LABEL"
                        description="MOD_QLCONTENT_EMPTY_DESC">
-                    <option value="1">JSHOW</option>
                     <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
                 </field>
                 <field name="showCaption"
                        type="radio"
-                       class="btn-group"
+                        layout="joomla.form.field.radio.switcher"
                        default="0"
                        label="MOD_QLCONTENT_CAPTION_LABEL"
                        description="MOD_QLCONTENT_CAPTION_DESC">
-                    <option value="1">JSHOW</option>
                     <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
                 </field>
                 <field
                         name="dateformat"
@@ -177,12 +167,12 @@
             <fieldset name="qlarticle2">
                 <field name="link_titles"
                        type="radio"
-                       class="btn-group"
+                        layout="joomla.form.field.radio.switcher"
                        default="0"
                        label="MOD_QLCONTENT_LINKTITLES_LABEL"
                        description="MOD_QLCONTENT_LINKTITLES_DESC">
-                    <option value="1">JYES</option>
                     <option value="0">JNO</option>
+                    <option value="1">JYES</option>
                 </field>
                 <field
                         name="readmoretext"
@@ -199,13 +189,12 @@
                     <option value="0">MOD_QLCONTENT_READMOREDISPLAY_WHENNEEDED</option>
                     <option value="1">MOD_QLCONTENT_READMOREDISPLAY_ALWAYS</option>
                 </field>
-                <field name="readmoreClass"
+                <field name="readmoreClass" type="text"
                        default="btn btn-secondary"
                        label="MOD_QLCONTENT_READMORECLASS_LABEL"
                        description="MOD_QLCONTENT_READMORECLASS_DESC" />
                 <field name="dots"
                        type="list"
-                       class="btn-group"
                        default="0"
                        label="MOD_QLCONTENT_DOTS_LABEL"
                        description="MOD_QLCONTENT_DOTS_DESC">
@@ -215,12 +204,12 @@
                 </field>
                 <field name="prepareContent"
                        type="radio"
-                       class="btn-group"
+                        layout="joomla.form.field.radio.switcher"
                        default="0"
                        label="MOD_QLCONTENT_PREPARECONTENT_LABEL"
                        description="MOD_QLCONTENT_PREPARECONTENT_DESC">
-                    <option value="1">JYES</option>
                     <option value="0">JNO</option>
+                    <option value="1">JYES</option>
                 </field>
                 <field name="showBackButton"
                        type="list"
@@ -312,12 +301,12 @@
                 </field>
                 <field name="striptags"
                        type="radio"
+                        layout="joomla.form.field.radio.switcher"
                        default="0"
-                       class="btn-group"
                        label="MOD_QLCONTENT_STRIPTAGS_LABEL"
                        description="MOD_QLCONTENT_STRIPTAGS_DESC">
-                    <option value="1">JYES</option>
                     <option value="0">JNO</option>
+                    <option value="1">JYES</option>
                 </field>
             </fieldset>
             <fieldset name="qlarticle4">
@@ -419,12 +408,12 @@
             </fieldset><fieldset name="qlcategory2">
                 <field name="link_category"
                        type="radio"
-                       class="btn-group"
+                        layout="joomla.form.field.radio.switcher"
                        default="0"
                        label="MOD_QLCONTENT_LINKCATEGORY_LABEL"
                        description="MOD_QLCONTENT_LINKCATEGORY_DESC">
-                    <option value="1">JYES</option>
                     <option value="0">JNO</option>
+                    <option value="1">JYES</option>
                 </field>
             </fieldset>
             <fieldset name="qlcategory3">
@@ -502,12 +491,12 @@
                 </field>
                 <field name="catstriptags"
                        type="radio"
+                        layout="joomla.form.field.radio.switcher"
                        default="0"
-                       class="btn-group"
                        label="MOD_QLCONTENT_STRIPTAGS_LABEL"
                        description="MOD_QLCONTENT_STRIPTAGS_DESC">
-                    <option value="1">JYES</option>
                     <option value="0">JNO</option>
+                    <option value="1">JYES</option>
                 </field>
         </fieldset>
             <fieldset name="qlcategory4">
@@ -555,20 +544,18 @@
             <fieldset name="message">
                 <field name="boolEmptyMessage"
                        type="radio"
-                       class="btn-group"
+                        layout="joomla.form.field.radio.switcher"
                        default="0"
                        label="MOD_QLCONTENT_MESSAGEWHENEMPTY_LABEL"
                        description="MOD_QLCONTENT_MESSAGEWHENEMPTY_DESC">
-                    <option value="1">JSHOW</option>
                     <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
                 </field>
                 <field name="strEmptyMessage"
                 type="editor"
                 default=""
                 label="MOD_QLCONTENT_MESSAGECONTENT_LABEL"
                 description="MOD_QLCONTENT_MESSAGE_DESC">
-                    <option value="1">JYES</option>
-                    <option value="0">JNO</option>
                 </field>
                 <field name="strMessageClass"
                        type="text"
@@ -613,16 +600,6 @@
                     <option value="0">JALL</option>
                 </field-->
                 <field
-                        name="pagination"
-                        type="radio"
-                        class="btn-group"
-                        default="0"
-                        label="MOD_QLCONTENT_PAGINATION_LABEL"
-                        description="MOD_QLCONTENT_PAGINATION_DESC">
-                    <option value="1">JYES</option>
-                    <option value="0">JNO</option>
-                </field>
-                <field
                         name="pagination_boxposition"
                         type="list"
                         default="1"
@@ -663,27 +640,26 @@
                 <field
                         name="showposition"
                         type="radio"
-                        class="btn-group"
+                        layout="joomla.form.field.radio.switcher"
                         default="0"
                         label="MOD_QLCONTENT_POSITION_LABEL"
                         description="MOD_QLCONTENT_POSITION_DESC">
-                    <option value="1">JSHOW</option>
                     <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
                 </field>
                 <field
                         name="showlabels"
                         type="radio"
-                        class="btn-group"
+                        layout="joomla.form.field.radio.switcher"
                         default="0"
                         label="MOD_QLCONTENT_LABELS_LABEL"
                         description="MOD_QLCONTENT_LABELS_DESC">
-                    <option value="1">JSHOW</option>
                     <option value="0">JHIDE</option>
+                    <option value="1">JSHOW</option>
                 </field>
 
                 <field name="checkToken"
-                       type="radio"
-                       class="btn-group"
+                       type="list"
                        default="0"
                        label="MOD_QLCONTENT_CHECKTOKEN_LABEL"
                        description="MOD_QLCONTENT_CHECKTOKEN_DESC">

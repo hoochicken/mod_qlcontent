@@ -1,16 +1,19 @@
 <?php
 
-$finder = new PhpCsFixer\Finder()
-    ->in(__DIR__)
+$finder = (new PhpCsFixer\Finder())
+    ->in([
+        __DIR__,
+    ])
     ->exclude([
-        'vendor',
-        'language',
-    ])
-;
+            'tmpl',
+            'tests',
+            'language',
+            'vendor',
+    ]);
 
-return new PhpCsFixer\Config()
+return (new PhpCsFixer\Config())
     ->setRules([
-        '@PhpCsFixer' => true,
+        '@PER-CS' => true,
+        '@PHP81Migration' => true,
     ])
-    ->setFinder($finder)
-;
+    ->setFinder($finder);

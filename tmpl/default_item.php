@@ -1,54 +1,45 @@
 <?php
+
 /**
- * @copyright      Copyright (C) 2025 ql.de All rights reserved.
+ * @package        mod_qlcontent
+ * @copyright      Copyright (C) 2026 ql.de All rights reserved.
  * @author         Mareike Riegel mareike.riegel@ql.de
  * @license        GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-// no direct access
 use Joomla\CMS\Helper\ModuleHelper;
-use Joomla\Registry\Registry;
 
-defined('_JEXEC') || exit;
+\defined('_JEXEC') or die;
 
-/** @var string $strTitleTag */
-/** @var Joomla\Registry\Registry $params */
-/** @var string $strLabel */
-/** @var array $dataOfItems */
-/** @var stdClass $arrItem */
-/** @var modQlcontentHelper $helper */
-$arr_qldate = ['created', 'modified', 'publish_up', 'created_time', 'modified_time'];
-$arr_qlimage = ['image_fulltext', 'image_intro', 'image'];
-$arr_qlurl = ['urla', 'urlb', 'urlc'];
-$arr_qlicon = ['show_print_icon', 'show_email_icon'];
+/** @var \Hoochicken\Module\Qlcontent\Site\Parameter\ParameterBag $parameters */
+/** @var \Hoochicken\Module\Qlcontent\Site\Helper\ContentHelper $helper */
+/** @var array<int, \stdClass> $dataOfItems complete items by id */
+/** @var \stdClass $arrItem the fields of this item in position order */
+/** @var string $strField the field to print */
+/** @var string $strLabel label incl. ": " (option "show labels"), escaped */
+/** @var int $i position number of the field */
 
-// iterate through data of single item
-foreach ($arrItem as $strField => $v2) {
+// one sub layout per field type; any other field: default_item_<field>.php if it exists, else default_item_default.php
+$layouts = [
+    'created' => 'date', 'modified' => 'date', 'publish_up' => 'date', 'created_time' => 'date', 'modified_time' => 'date',
+    'image_fulltext' => 'image', 'image_intro' => 'image', 'image' => 'image',
+    'urla' => 'url', 'urlb' => 'url', 'urlc' => 'url',
+    'show_print_icon' => 'icon', 'show_email_icon' => 'icon',
+];
+$i = 0;
+foreach ($arrItem as $strField => $value) {
     if ('id' === $strField) {
         continue;
     }
-    $strLabel = '';
-    if ($params->get('showlabels')) {
-        $strLabel = preg_replace('/_/', ' ', ucwords((string) $strField)).': ';
+    $i++;
+    $strLabel = $parameters->getShowlabels() ? htmlspecialchars(str_replace('_', ' ', ucwords((string) $strField)), ENT_QUOTES, 'UTF-8') . ': ' : '';
+    if ('edit' === $strField && !$helper->checkIfUserAuthorizedEdit()) {
+        continue;
     }
-    if (in_array($strField, $arr_qldate)) {
-        require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_date');
-    } elseif (in_array($strField, $arr_qlimage)) {
-        require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_image');
-    } elseif (in_array($strField, $arr_qlurl)) {
-        require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_url');
-    } elseif (isset($arr_qlicon) && in_array($strField, $arr_qlicon)) {
-        require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_icon');
-    } elseif ('edit' == $strField && $helper->checkIfUserAuthorizedEdit()) {
-        require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_edit');
-    } elseif ('introtext' == $strField) {
-        require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_introtext');
-    } else {
-        $defaultFile = ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_'.$strField);
-        if (str_ends_with($defaultFile, 'default.php')) {
-            require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_default');
-        } else {
-            require ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_'.$strField);
-        }
+    $name = $layouts[$strField] ?? $strField;
+    $file = ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_' . $name);
+    if (!is_file($file) || str_ends_with($file, '/default.php')) {
+        $file = ModuleHelper::getLayoutPath('mod_qlcontent', 'default_item_default');
     }
+    require $file;
 }

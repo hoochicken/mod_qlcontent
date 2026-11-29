@@ -4,6 +4,10 @@
 mod_qlcontent displays parts of the article data in a module position.
 E. g. you can show the fulltext image and/or url etc. in the sidebar while article itself is displayed in component.
 
+## Requirements
+
+Joomla 6, PHP 8.3 or newer. Version 10.x is the last one for Joomla 4/5.
+
 ## What about a coffee ..
 
 I love coding. My extensions are for free. Wanna say thanks? You're welcome! 
@@ -36,7 +40,11 @@ The following data is available for display of articles:
 * url a
 * url b
 * url c
-* jfields
+* custom fields (jcfields)
+* tags
+* hits
+* edit link (for users who may edit)
+* print button
 
 ## Category data
 
@@ -59,3 +67,15 @@ Deme: https://blackforest-software.com/index.php/en/content-display/qlcontent/de
 ~~~shell
 vendor/bin/rector
 ~~~
+
+## Pagination
+
+With pagination on, the module uses its own request parameters (`qlc<module id>_limitstart`,
+`qlc<module id>_limit`), so it works inside an article and several modules can page independently.
+
+## Development
+
+```sh
+composer install && vendor/bin/phpunit   # needs JOOMLA_ROOT=<a Joomla 6 root>
+```
+

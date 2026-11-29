@@ -1,27 +1,27 @@
 <?php
 
-use Joomla\Registry\Registry;
-
 /**
- * @copyright      Copyright (C) 2025 ql.de All rights reserved.
+ * @package        mod_qlcontent
+ * @copyright      Copyright (C) 2026 ql.de All rights reserved.
  * @author         Mareike Riegel mareike.riegel@ql.de
  * @license        GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-/** @var string $strTitleTag */
-/** @var Registry $params */
-/** @var string $strLabel */
-/** @var array $dataOfItems */
-/** @var stdClass $arrItem */
-/** @var modQlcontentHelper $helper */
-/** @var bool $above */
-$arr_pagination = ['box', 'result', 'pages'];
-foreach ($arr_pagination as $numKey => $strValue) {
-    if ($above && in_array((int) $params->get('pagination_'.$strValue.'position'), [1, 3])) {
-        include __DIR__.'/default_pagination'.ucwords($strValue).'.php';
-    }
-    if ($above && in_array((int) $params->get('pagination_'.$strValue.'position', 0), [2, 3])) {
-        include __DIR__.'/default_pagination'.ucwords($strValue).'.php';
+use Hoochicken\Module\Qlcontent\Site\Parameter\ParameterBag;
+
+\defined('_JEXEC') or die;
+
+/** @var ParameterBag $parameters */
+/** @var \Joomla\CMS\Pagination\Pagination $pagination */
+/** @var int $paginationPlace ParameterBag::PLACE_ABOVE or PLACE_BELOW */
+
+$parts = [
+    'Box' => $parameters->getPaginationBoxposition(),
+    'Result' => $parameters->getPaginationResultposition(),
+    'Pages' => $parameters->getPaginationPagesposition(),
+];
+foreach ($parts as $part => $place) {
+    if ($place === $paginationPlace || ParameterBag::PLACE_BOTH === $place) {
+        require __DIR__ . '/default_pagination' . $part . '.php';
     }
 }
-$above = true;
